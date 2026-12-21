@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src data:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+    <title>clip: music videos that can carry a file</title>
+    <meta name="description" content="Make a music video that can carry an encrypted file, or recover the file locally in your browser.">
+    <script defer src="app.js"></script>
+</head>
+<body>
+<main>
+    <header>
+        <h1>clip</h1>
+        <p>Make a music video with encrypted data in its pictures, or recover a file from a clip. Your files and password stay in this browser.</p>
+    </header>
+
+    <div class="tabs" role="group" aria-label="Clip operation">
+        <button id="show-create" type="button" aria-pressed="true">Create a clip</button>
+        <button id="show-read" type="button" aria-pressed="false">Read a clip</button>
+    </div>
+
+    <section class="panel">
+        <p id="unsupported" role="alert" hidden></p>
+        <form id="create" autocomplete="off">
+            <label>Song <input name="song" type="file" accept="audio/*,.m4a,.mka" required aria-describedby="song-limit">
+                <small id="song-limit">Up to 10 minutes.</small>
+            </label>
+            <label>Data file <span class="optional">Optional</span>
+                <input name="data" type="file" aria-describedby="filler">
+                <small id="filler">Leave blank to fill the clip with random data.</small>
+            </label>
+            <div class="row">
+                <label>Password (can be empty) <input name="password" type="password" autocomplete="off" aria-describedby="blank"></label>
+                <label>Repeat password <input name="repeat" type="password" autocomplete="off"></label>
+            </div>
+            <small id="blank">With a blank password, anyone with a readable copy of the clip can recover the file. A lost password cannot be recovered.</small>
+            <div class="row">
+                <label>Title <input name="title" type="text"></label>
+                <label>Artist <input name="artist" type="text"></label>
+            </div>
+            <div class="row">
+                <label>Format
+                    <select name="format">
+                        <option value="0">Life</option>
+                        <option value="1">Life Robust</option>
+                        <option value="2">Shapes</option>
+                        <option value="3">Shapes Robust</option>
+                    </select>
+                </label>
+                <label>Height
+                    <select name="height">
+                        <option value="1080">1080 lines</option>
+                        <option value="720">720 lines</option>
+                    </select>
+                </label>
+            </div>
+            <label id="style" hidden>Shapes style
+                <select name="style">
+                    <option value="">Automatic</option><option value="reef">Reef</option>
+                    <option value="ember">Ember</option><option value="forest">Forest</option>
+                    <option value="inferno">Inferno</option><option value="cosmos">Cosmos</option>
+                    <option value="garden">Garden</option><option value="arcade">Arcade</option>
+                    <option value="psychedelic">Psychedelic</option><option value="living">Living</option>
+                </select>
+            </label>
+            <button class="primary" type="submit">Check capacity</button>
+        </form>
+
+        <form id="read" autocomplete="off" hidden>
+            <label>Video <input name="video" type="file" accept="video/*,.mkv" required aria-describedby="video-limit">
+                <small id="video-limit">One clip, up to 10 minutes and 4,096 pixels per side. The page does not read sets of clips.</small>
+            </label>
+            <label>Password (can be empty) <input name="password" type="password" autocomplete="off"></label>
+            <button class="primary" type="submit">Recover file</button>
+        </form>
+
+        <div id="job" hidden>
+            <p id="capacity" hidden></p>
+            <p id="status" role="status" aria-live="polite"></p>
+            <progress id="progress" max="1" aria-label="Clip operation progress" hidden></progress>
+            <div class="actions">
+                <button id="render" class="primary" type="button" hidden>Render MP4</button>
+                <button id="cancel" type="button" hidden>Cancel</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="about">
+        <h2>How it works</h2>
+        <p>The page draws a music video from your song. Every clip has room for data in its colours and shapes. With a data file, that room holds the file, encrypted with your password. Without one, it holds random data. The download is an MP4 with H.264 video. Playing it needs a player that supports H.264 and the audio codec of the file.</p>
+        <p>The file is spread over the whole video with error correction, so it can survive recompression. Browser tests recovered files from real WhatsApp and Signal copies in all four formats, from real Element X copies in both Shapes formats, and from simulated WhatsApp and YouTube copies of clips made here. Tests of the same code outside the browser recovered a Life clip and a set of Shapes clips from real YouTube copies at 480, 720 and 1080 lines. Recovery varies with the copy.</p>
+        <p>Approximate capacity per minute of song, measured with the same code outside the browser on seven songs at 1080 lines, at each format's default limit. Life capacity varies with the game. Use <strong>Check capacity</strong> for your own song.</p>
+        <dl>
+            <dt>Life</dt><dd>50 to 97 KB. Tested at about 480 lines or higher, with the whole frame and the game sequence intact.</dd>
+            <dt>Life Robust</dt><dd>37 to 72 KB, with more room for colour errors.</dd>
+            <dt>Shapes</dt><dd>74 to 97 KB. Tested at about 480 lines or higher. Can tolerate some cropping, borders and mirroring. Slower to read.</dd>
+            <dt>Shapes Robust</dt><dd>38 to 46 KB, with more room for picture damage.</dd>
+        </dl>
+        <h2>Limits</h2>
+        <ul>
+            <li>Use a current desktop Chrome or Edge. The automated tests ran in headless Chromium.</li>
+            <li>Song formats include MP3, M4A, ADTS AAC (.aac), WAV with supported PCM, A-law or μ-law audio, FLAC, Ogg and Matroska audio (.mka). For video, use MP4, MOV, MKV or WebM. AVI is unsupported. Creating a clip requires H.264 encoding at the chosen size and a decoder for the song's audio. If the audio codec is neither MP3 nor AAC, the browser also needs AAC or Opus encoding. Reading requires a decoder for the video's codec.</li>
+            <li>Songs and videos can be up to 10 minutes long. Videos can be up to 4,096 pixels per side. A read handles up to 36,000 frames per pass and stops after 30 minutes.</li>
+            <li>In the 10-minute, 1080-line Life and Shapes tests, creating a clip took 8 to 18 minutes and reading it took 4 to 19 minutes. Peak memory summed across Chromium processes was about 3 GB during creation and 2 GB during reading. Each MP4 was about 1.5 GB.</li>
+            <li>The page makes and reads one clip at a time, not sets of clips.</li>
+        </ul>
+        <h2>Before you rely on it</h2>
+        <ul>
+            <li>This is an experiment. Nobody outside the project has checked the encryption, or whether a clip can give away that it carries a file.</li>
+            <li>Anyone who knows this page can recognize the style of its videos.</li>
+            <li>Keep the original file. After sharing a clip, download the copy and read it back here.</li>
+            <li>The host sees requests for the page and its files. Your song, video, data file and password are processed in this browser and are not uploaded. The page blocks network connections while it works.</li>
+        </ul>
+    </section>
+
+    <footer>
+        <span>The clip application is distributed as a built page. Its source code is not public.</span>
+        <a href="THIRD-PARTY.txt">Third-party licences</a>
+    </footer>
+</main>
+</body>
+</html>

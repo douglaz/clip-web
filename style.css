@@ -1,0 +1,52 @@
+:root {
+    color-scheme: dark;
+    font: 16px/1.5 system-ui, sans-serif;
+    background: #121517;
+    color: #ebeee9;
+    --muted: #a9b3ad;
+    --border: #404946;
+    --accent: #c3e39c;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+main { max-width: 48rem; margin: 3rem auto; padding: 0 1.25rem; }
+h1 { margin: 0; font-size: 3rem; font-weight: 650; line-height: 1; letter-spacing: -.07em; }
+header p { max-width: 35rem; color: var(--muted); margin: 1rem 0 1.75rem; }
+.tabs, .actions { display: flex; gap: .5rem; }
+.tabs { margin-bottom: .75rem; }
+button, input, select { font: inherit; }
+button, input, select {
+    border: 1px solid var(--border);
+    border-radius: .42rem;
+    background: #191f21;
+    color: inherit;
+}
+button { padding: .52rem .85rem; cursor: pointer; }
+button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+button:disabled { opacity: .6; cursor: default; }
+.primary { color: #172014; background: var(--accent); border-color: var(--accent); font-weight: 650; }
+.panel { padding: clamp(1rem, 4vw, 1.75rem); border: 1px solid var(--border); border-radius: .65rem; background: #202628; }
+form { display: grid; gap: 1rem; }
+form > button { justify-self: start; margin-top: .25rem; }
+.row { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+label { display: block; font-weight: 550; }
+label input, label select { display: block; padding: .48rem .6rem; width: 100%; margin-top: .25rem; font-weight: 400; }
+small, .optional { font-size: .85rem; font-weight: 400; color: var(--muted); }
+.optional { margin-left: .3rem; }
+#job { margin-top: 1.2rem; border-top: 1px solid var(--border); }
+#capacity { font-weight: 650; color: var(--accent); }
+#status, #unsupported { margin: 1rem 0; }
+#status[data-error], #unsupported { color: #ffc6b6; }
+progress { width: 100%; margin-bottom: .8rem; accent-color: var(--accent); }
+footer { font-size: .85rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+footer a { color: var(--accent); }
+.about { max-width: 42rem; margin-top: 2.5rem; color: var(--muted); }
+.about h2 { margin: 1.75rem 0 .5rem; font-size: 1.15rem; color: #ebeee9; }
+.about dl { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1rem; }
+.about dt { font-weight: 550; color: #ebeee9; }
+.about dd { margin: 0; }
+.about ul { padding-left: 1.2rem; }
+.about li { margin: .35rem 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
