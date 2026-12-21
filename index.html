@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src data:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src data: blob:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="style.css">
     <title>clip: music videos that can carry a file</title>
@@ -32,6 +32,17 @@
                 <input name="data" type="file" aria-describedby="filler">
                 <small id="filler">Leave blank to fill the clip with random data.</small>
             </label>
+            <div id="image-fit" class="row" hidden>
+                <label class="checkbox"><input name="fitImage" type="checkbox"> Shrink image to fit</label>
+                <label id="image-format" hidden>Output image format
+                    <select name="imageFormat">
+                        <option value="0">Same as input</option>
+                        <option value="1">JPEG</option>
+                        <option value="2">PNG</option>
+                        <option value="3">GIF</option>
+                    </select>
+                </label>
+            </div>
             <div class="row">
                 <label>Password (can be empty) <input name="password" type="password" autocomplete="off" aria-describedby="blank"></label>
                 <label>Repeat password <input name="repeat" type="password" autocomplete="off"></label>
@@ -80,6 +91,10 @@
         <div id="job" hidden>
             <p id="capacity" hidden></p>
             <p id="status" role="status" aria-live="polite"></p>
+            <figure id="image-preview" hidden>
+                <img alt="">
+                <figcaption></figcaption>
+            </figure>
             <progress id="progress" max="1" aria-label="Clip operation progress" hidden></progress>
             <div class="actions">
                 <button id="render" class="primary" type="button" hidden>Render MP4</button>

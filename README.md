@@ -9,8 +9,40 @@ To create a clip, choose a song and, optionally, a data file. To protect the fil
 password fields. Select **Check capacity**, then **Render MP4** when the file fits. The page downloads `clip.mp4`.
 Without a data file, the clip holds random data.
 
+To fit a JPEG, PNG or GIF picture into the clip, select **Shrink image to fit**, then **Check capacity**.
+- **Metadata.** The page removes the picture's metadata, such as the camera details and GPS location.
+- **No re-encoding when it already fits.** The compressed image data stays as it is when all of these hold:
+  - the picture fits once its metadata is gone;
+  - its orientation tag calls for no rotation or mirroring;
+  - it keeps its format;
+  - it is not an animated PNG;
+  - it is not a JPEG that needs a colour conversion.
+- **Otherwise the page re-encodes the picture.**
+  - It starts at the original size and, while the picture does not fit, reduces the longest side step by step.
+  - At each size it tries JPEG quality from 35 up to 95. For PNG it tries full colour, then smaller palettes. For GIF
+    it tries smaller palettes. The tightest palette allows at most 16 colours.
+- **Floor.** The longest side never goes below 96 pixels, or the picture's own size if smaller. A picture that does not
+  fit even there is refused, with the smallest size reached and the limit.
+- **Input limits.** The page handles pictures up to 64 MiB, 8,192 pixels per side and 24 million pixels. Animations can
+  have up to 240 frames and 48 million canvas pixels across all frames. Larger pictures are refused.
+- **Preview.** After a successful fit, **Check capacity** shows a preview of the picture the clip will carry.
+- **Without the option.** If **Shrink image to fit** is not selected, the file goes into the clip unchanged, metadata
+  included.
+
+**Output image format** keeps the input format or converts the picture to JPEG, PNG or GIF.
+- **Transparency.** JPEG puts transparent areas on white, and GIF keeps each pixel either fully transparent or opaque.
+- **Animation.** An animated GIF that stays a GIF keeps its animation. Only when space is very tight does it lose
+  frames, and its total duration stays the same. Converting an animated GIF to JPEG or PNG, or fitting an animated PNG,
+  keeps only the first frame.
+
 To recover a file, choose **Read a clip**, select the video, enter the same password (or leave it blank if you used a
-blank password) and select **Recover file**. The download is named `recovered.bin`.
+blank password) and select **Recover file**.
+- **File name.** A recovered file that starts like a JPEG, PNG or GIF downloads as `recovered.jpg`, `recovered.png` or
+  `recovered.gif`. Any other file downloads as `recovered.bin`.
+- **Exact bytes.** The download holds exactly the bytes the clip carried, including any metadata that went in with
+  them.
+- **Preview.** The page also shows a preview, without metadata, when it can decode the picture within the input limits
+  above.
 
 Keep the original file. After sharing a clip, download the shared copy and read it back before you rely on it.
 
