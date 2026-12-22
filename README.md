@@ -7,7 +7,8 @@ file from the video with the password. Open it at https://douglaz.github.io/clip
 
 To create a clip, choose a song and, optionally, a data file. To protect the file with a password, enter it in both
 password fields. Select **Check capacity**, then **Render MP4** when the file fits. The page downloads `clip.mp4`.
-Without a data file, the clip holds random data.
+Without a data file, the clip holds random data. After **Check capacity** you can still change the title, artist and
+Shapes style. The render uses them as they are when you select **Render MP4**.
 
 To fit a JPEG, PNG or GIF picture into the clip, select **Shrink image to fit**, then **Check capacity**.
 - **Metadata.** The page removes the picture's metadata, such as the camera details and GPS location.
@@ -18,22 +19,39 @@ To fit a JPEG, PNG or GIF picture into the clip, select **Shrink image to fit**,
   - it is not an animated PNG;
   - it is not a JPEG that needs a colour conversion.
 - **Otherwise the page re-encodes the picture.**
-  - It starts at the original size and, while the picture does not fit, reduces the longest side step by step.
-  - At each size it tries JPEG quality from 35 up to 95. For PNG it tries full colour, then smaller palettes. For GIF
-    it tries smaller palettes. The tightest palette allows at most 16 colours.
+  - **First try.** It encodes the picture at its original size with the best setting: JPEG quality 95, full-colour PNG,
+    or a 256-colour GIF with every frame. If that fits, the page uses it.
+  - **Search.** Otherwise it looks for the largest size that fits with each setting. JPEG goes from quality 95 down to
+    35. PNG tries full colour, then palettes of 256 down to 16 colours. GIF tries the same palettes, first with every
+    frame and then with fewer frames (see **Animation speed**).
+  - **Comparison.** Among the results that fit, it keeps the one with the highest peak signal-to-noise ratio against the
+    original. Detail lost by shrinking counts, as well as lost colours and compression artefacts. It compares at the
+    original size, or at a smaller common size when that would exceed a fixed pixel budget. For an animation it
+    compares up to 12 moments spread over its duration.
+  - **Time.** The search has a work budget. Once the budget is spent, the page returns the best result if one fits.
+    Otherwise, it tries each remaining setting at the smallest size and stops at the first fit. In desktop Chromium
+    tests, the slowest measured decode and fit took about 25 seconds.
+- **Animation speed.** An animated GIF kept as a GIF averages at least 8 frames per second over its original playing
+  time, keeps at least two frames, and plays as long as the original. An original slower than 8 frames per second
+  keeps every frame. The page tries the fewest allowed frames only if it has found no fitting result with more
+  frames. If nothing fits within these limits, it refuses the picture.
 - **Floor.** The longest side never goes below 96 pixels, or the picture's own size if smaller. A picture that does not
   fit even there is refused, with the smallest size reached and the limit.
 - **Input limits.** The page handles pictures up to 64 MiB, 8,192 pixels per side and 24 million pixels. Animations can
   have up to 240 frames and 48 million canvas pixels across all frames. Larger pictures are refused.
-- **Preview.** After a successful fit, **Check capacity** shows a preview of the picture the clip will carry.
+- **Result.** After a successful fit, **Check capacity** shows the picture with a line above it. The line gives:
+  - the original and fitted dimensions, format and size in KB;
+  - the share of the original width that remains, and the share of the capacity the picture uses;
+  - the JPEG quality, colours, frames and frame rate, where they apply.
+
+  **Actual size** shows the picture at its own pixel size.
 - **Without the option.** If **Shrink image to fit** is not selected, the file goes into the clip unchanged, metadata
   included.
 
 **Output image format** keeps the input format or converts the picture to JPEG, PNG or GIF.
 - **Transparency.** JPEG puts transparent areas on white, and GIF keeps each pixel either fully transparent or opaque.
-- **Animation.** An animated GIF that stays a GIF keeps its animation. Only when space is very tight does it lose
-  frames, and its total duration stays the same. Converting an animated GIF to JPEG or PNG, or fitting an animated PNG,
-  keeps only the first frame.
+- **Animation.** An animated GIF that stays a GIF keeps its animation, at the speed described above. Converting an
+  animated GIF to JPEG or PNG, or fitting an animated PNG, keeps only the first frame.
 
 To recover a file, choose **Read a clip**, select the video, enter the same password (or leave it blank if you used a
 blank password) and select **Recover file**.
@@ -41,8 +59,8 @@ blank password) and select **Recover file**.
   `recovered.gif`. Any other file downloads as `recovered.bin`.
 - **Exact bytes.** The download holds exactly the bytes the clip carried, including any metadata that went in with
   them.
-- **Preview.** The page also shows a preview, without metadata, when it can decode the picture within the input limits
-  above.
+- **Preview.** The page also shows a preview, without metadata, with the picture's dimensions, format and size, when
+  it can decode the picture within the input limits above.
 
 Keep the original file. After sharing a clip, download the shared copy and read it back before you rely on it.
 
