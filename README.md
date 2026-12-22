@@ -6,7 +6,8 @@ file from the video with the password. Open it at https://douglaz.github.io/clip
 ## Quick start
 
 To create a clip, choose a song and, optionally, a data file. To protect the file with a password, enter it in both
-password fields. Select **Check capacity**, then **Render MP4** when the file fits. The page downloads `clip.mp4`.
+password fields. Select **Check capacity**, then **Render MP4** when the file fits. The page downloads `clip.mp4` and
+shows a button that saves it again.
 **Check capacity** shows the capacity and, when the data fits, its size and its share of the capacity. With **Shrink
 image to fit** not selected, a file that is too large is refused with both sizes. Without a data file, the clip holds
 random data. After **Check capacity** you can still change the title, artist and Shapes style. The render uses them
@@ -46,7 +47,8 @@ To fit a JPEG, PNG or GIF picture into the clip, select **Shrink image to fit**,
   - the share of the original width that remains, and the share of the capacity the picture uses;
   - the JPEG quality, colours, frames and frame rate, where they apply.
 
-  **Actual size** shows the picture at its own pixel size.
+  The picture fills the preview box, enlarged or shrunk, so heavy shrinking is easy to see. **Actual size** shows it
+  at its own pixel size, and **Fit to box** goes back.
 - **Without the option.** If **Shrink image to fit** is not selected, the file goes into the clip unchanged, metadata
   included. If such a picture is too large, the refusal suggests selecting the option.
 
@@ -57,6 +59,10 @@ To fit a JPEG, PNG or GIF picture into the clip, select **Shrink image to fit**,
 
 To recover a file, choose **Read a clip**, select the video, enter the same password (or leave it blank if you used a
 blank password) and select **Recover file**.
+- **Time.** When the read starts, the page estimates how long it will take on this device, and how long it can take
+  with a wrong password. It then shows the time left. At first the estimate can be a range, until it picks which format
+  to try first.
+- **Download button.** After the read, a button with the file's name and size saves the recovered file again.
 - **File name.** A recovered file that starts like a JPEG, PNG or GIF downloads as `recovered.jpg`, `recovered.png` or
   `recovered.gif`. Any other file downloads as `recovered.bin`.
 - **Exact bytes.** The download holds exactly the bytes the clip carried, including any metadata that went in with
