@@ -7,8 +7,10 @@ file from the video with the password. Open it at https://douglaz.github.io/clip
 
 To create a clip, choose a song and, optionally, a data file. To protect the file with a password, enter it in both
 password fields. Select **Check capacity**, then **Render MP4** when the file fits. The page downloads `clip.mp4`.
-Without a data file, the clip holds random data. After **Check capacity** you can still change the title, artist and
-Shapes style. The render uses them as they are when you select **Render MP4**.
+**Check capacity** shows the capacity and, when the data fits, its size and its share of the capacity. With **Shrink
+image to fit** not selected, a file that is too large is refused with both sizes. Without a data file, the clip holds
+random data. After **Check capacity** you can still change the title, artist and Shapes style. The render uses them
+as they are when you select **Render MP4**.
 
 To fit a JPEG, PNG or GIF picture into the clip, select **Shrink image to fit**, then **Check capacity**.
 - **Metadata.** The page removes the picture's metadata, such as the camera details and GPS location.
@@ -46,7 +48,7 @@ To fit a JPEG, PNG or GIF picture into the clip, select **Shrink image to fit**,
 
   **Actual size** shows the picture at its own pixel size.
 - **Without the option.** If **Shrink image to fit** is not selected, the file goes into the clip unchanged, metadata
-  included.
+  included. If such a picture is too large, the refusal suggests selecting the option.
 
 **Output image format** keeps the input format or converts the picture to JPEG, PNG or GIF.
 - **Transparency.** JPEG puts transparent areas on white, and GIF keeps each pixel either fully transparent or opaque.
