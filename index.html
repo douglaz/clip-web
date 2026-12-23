@@ -6,25 +6,41 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src data: blob:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="style.css">
-    <title>clip: music videos that can carry a file</title>
-    <meta name="description" content="Make a music video that can carry an encrypted file, or recover the file locally in your browser.">
+    <title>clip: open the file hidden in a video</title>
+    <meta name="description" content="Recover the file hidden in a clip someone sent you, or make a music video that carries one. Everything runs in your browser.">
     <script defer src="app.js"></script>
 </head>
 <body>
 <main>
     <header>
         <h1>clip</h1>
-        <p>Make a music video with encrypted data in its pictures, or recover a file from a clip. Your files and password stay in this browser.</p>
+        <p>Open the file hidden in a clip someone sent you, or make a music video that carries one. Your files and password stay in this browser.</p>
     </header>
 
     <div class="tabs" role="group" aria-label="Clip operation">
-        <button id="show-create" type="button" aria-pressed="true">Create a clip</button>
-        <button id="show-read" type="button" aria-pressed="false">Read a clip</button>
+        <button id="show-read" type="button" aria-pressed="true">Read a clip</button>
+        <button id="show-create" type="button" aria-pressed="false">Create a clip</button>
     </div>
 
     <section class="panel">
         <p id="unsupported" role="alert" hidden></p>
-        <form id="create" autocomplete="off">
+        <form id="read" autocomplete="off">
+            <div class="guide">
+                <h2>Got a video? Save it first</h2>
+                <ol>
+                    <li><strong>Save or download the video to your device</strong> from WhatsApp, Signal or another app, or from YouTube at 480p or higher.</li>
+                    <li><strong>Choose the saved file</strong> below and enter the password, or leave it blank if none was used.</li>
+                    <li>Select <strong>Recover file</strong> to see what's inside.</li>
+                </ol>
+            </div>
+            <label>Saved video <input name="video" type="file" accept="video/*,.mkv" required aria-describedby="video-limit">
+                <small id="video-limit">One clip, up to 60 minutes and 4,096 pixels per side. The page does not read sets of clips.</small>
+            </label>
+            <label>Password (can be empty) <input name="password" type="password" autocomplete="off"></label>
+            <button class="primary" type="submit">Recover file</button>
+        </form>
+
+        <form id="create" autocomplete="off" hidden>
             <label>Song <input name="song" type="file" accept="audio/*,.m4a,.mka" required aria-describedby="song-limit">
                 <small id="song-limit">Up to 60 minutes.</small>
             </label>
@@ -80,14 +96,6 @@
             <button class="primary" type="submit">Check capacity</button>
         </form>
 
-        <form id="read" autocomplete="off" hidden>
-            <label>Video <input name="video" type="file" accept="video/*,.mkv" required aria-describedby="video-limit">
-                <small id="video-limit">One clip, up to 60 minutes and 4,096 pixels per side. The page does not read sets of clips.</small>
-            </label>
-            <label>Password (can be empty) <input name="password" type="password" autocomplete="off"></label>
-            <button class="primary" type="submit">Recover file</button>
-        </form>
-
         <div id="job" hidden>
             <p id="capacity" hidden></p>
             <p id="status" role="status" aria-live="polite"></p>
@@ -130,7 +138,7 @@
             <li>This is an experiment. Nobody outside the project has checked the encryption, or whether a clip can give away that it carries a file.</li>
             <li>Anyone who knows this page can recognize the style of its videos.</li>
             <li>Keep the original file. After sharing a clip, download the copy and read it back here.</li>
-            <li>The host sees requests for the page and its files. Your song, video, data file and password are processed in this browser and are not uploaded. The page blocks network connections while it works. If the browser cannot save the MP4 straight to a file you choose and private storage is available, the page keeps a temporary copy there and tries to delete it when you start another operation, switch between <strong>Create a clip</strong> and <strong>Read a clip</strong>, or reopen the page after closing it (cleanup is best effort if the browser blocks removal).</li>
+            <li>The host sees requests for the page and its files. Your song, video, data file and password are processed in this browser and are not uploaded. The page blocks network connections while it works. If the browser cannot save the MP4 straight to a file you choose and private storage is available, the page keeps a temporary copy there and tries to delete it when you start another operation, switch between <strong>Read a clip</strong> and <strong>Create a clip</strong>, or reopen the page after closing it (cleanup is best effort if the browser blocks removal).</li>
         </ul>
     </section>
 

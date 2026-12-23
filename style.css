@@ -30,6 +30,11 @@ button:disabled { opacity: .6; cursor: default; }
 .panel { padding: clamp(1rem, 4vw, 1.75rem); border: 1px solid var(--border); border-radius: .65rem; background: #202628; }
 form { display: grid; gap: 1rem; }
 form > button { justify-self: start; margin-top: .25rem; }
+.guide { padding-bottom: 1rem; border-bottom: 1px solid var(--border); color: var(--muted); }
+.guide h2 { margin: 0 0 .4rem; font-size: 1.05rem; color: #ebeee9; }
+.guide ol { margin: 0; padding-left: 1.3rem; }
+.guide li { margin: .3rem 0; }
+.guide strong { font-weight: 550; color: #ebeee9; }
 .row { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 label { display: block; font-weight: 550; }
 label input, label select { display: block; padding: .48rem .6rem; width: 100%; margin-top: .25rem; font-weight: 400; }
@@ -61,3 +66,7 @@ footer a { color: var(--accent); }
 .about ul { padding-left: 1.2rem; }
 .about li { margin: .35rem 0; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 30rem) {
+    main { margin-top: 1.25rem; padding: 0 1rem; }
+    header p { margin: .75rem 0 1rem; }
+}

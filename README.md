@@ -1,19 +1,34 @@
 # clip-web
 
-The browser page of clip. It makes a music video that can carry an encrypted file in its pictures, and recovers the
-file from the video with the password. Open it at https://douglaz.github.io/clip-web/.
+The browser page of clip. Open the file hidden in a clip someone sent you, or make a music video that can carry an
+encrypted file in its pictures. Open it at https://douglaz.github.io/clip-web/.
 
 ## Quick start
 
-To create a clip, choose a song and, optionally, a data file. To protect the file with a password, enter it in both
-password fields. Select **Check capacity**, then **Render MP4** when the file fits. Where the browser supports choosing
-a destination file, the page saves the MP4 straight to disk as it renders. Otherwise it uses the browser's private
-storage when available (or memory for clips up to 10 minutes; renders over 10 minutes are refused if neither direct
-saving nor private storage is usable), downloads `clip.mp4`, and shows a button that saves it again.
-**Check capacity** shows the capacity and, when the data fits, its size and its share of the capacity. With **Shrink
-image to fit** not selected, a file that is too large is refused with both sizes. Without a data file, the clip holds
-random data. After **Check capacity** you can still change the title, artist and Shapes style. The render uses them
-as they are when you select **Render MP4**.
+The page opens on **Read a clip**. To recover a file from a clip someone sent you:
+1. Save or download the video to your device first — from WhatsApp, Signal or another app, or from YouTube at 480p or
+   higher. (The page cannot fetch a video from a link because it blocks network connections while working.)
+2. Choose the saved video file, enter the same password (or leave it blank if none was used) and select **Recover file**.
+- **Time.** When the read starts, the page estimates how long it will take on this device, and how long it can take
+  with a wrong password. It then shows the time left. At first the estimate can be a range, until it picks which format
+  to try first.
+- **Download button.** After the read, a button with the file's name and size saves the recovered file again.
+- **File name.** A recovered file that starts like a JPEG, PNG or GIF downloads as `recovered.jpg`, `recovered.png` or
+  `recovered.gif`. Any other file downloads as `recovered.bin`.
+- **Exact bytes.** The download holds exactly the bytes the clip carried, including any metadata that went in with
+  them.
+- **Preview.** The page also shows a preview, without metadata, with the picture's dimensions, format and size, when
+  it can decode the picture within the input limits below.
+
+To create a clip, switch to **Create a clip**, choose a song and, optionally, a data file. To protect the file with a
+password, enter it in both password fields. Select **Check capacity**, then **Render MP4** when the file fits. Where
+the browser supports choosing a destination file, the page saves the MP4 straight to disk as it renders. Otherwise it
+uses the browser's private storage when available (or memory for clips up to 10 minutes; renders over 10 minutes are
+refused if neither direct saving nor private storage is usable), downloads `clip.mp4`, and shows a button that saves it
+again. **Check capacity** shows the capacity and, when the data fits, its size and its share of the capacity. With
+**Shrink image to fit** not selected, a file that is too large is refused with both sizes. Without a data file, the clip
+holds random data. After **Check capacity** you can still change the title, artist and Shapes style. The render uses
+them as they are when you select **Render MP4**.
 
 To fit a JPEG, PNG or GIF picture into the clip, select **Shrink image to fit**, then **Check capacity**.
 - **Metadata.** The page removes the picture's metadata, such as the camera details and GPS location.
@@ -59,19 +74,6 @@ To fit a JPEG, PNG or GIF picture into the clip, select **Shrink image to fit**,
 - **Animation.** An animated GIF that stays a GIF keeps its animation, at the speed described above. Converting an
   animated GIF to JPEG or PNG, or fitting an animated PNG, keeps only the first frame.
 
-To recover a file, choose **Read a clip**, select the video, enter the same password (or leave it blank if you used a
-blank password) and select **Recover file**.
-- **Time.** When the read starts, the page estimates how long it will take on this device, and how long it can take
-  with a wrong password. It then shows the time left. At first the estimate can be a range, until it picks which format
-  to try first.
-- **Download button.** After the read, a button with the file's name and size saves the recovered file again.
-- **File name.** A recovered file that starts like a JPEG, PNG or GIF downloads as `recovered.jpg`, `recovered.png` or
-  `recovered.gif`. Any other file downloads as `recovered.bin`.
-- **Exact bytes.** The download holds exactly the bytes the clip carried, including any metadata that went in with
-  them.
-- **Preview.** The page also shows a preview, without metadata, with the picture's dimensions, format and size, when
-  it can decode the picture within the input limits above.
-
 Keep the original file. After sharing a clip, download the shared copy and read it back before you rely on it.
 
 ## Browser and limits
@@ -99,7 +101,7 @@ Keep the original file. After sharing a clip, download the shared copy and read 
 The host sees requests for the page and its files. Your song, video, data file and password are processed in the
 browser and are not uploaded. The page and its workers block network connections while they work. If the browser cannot
 save the MP4 straight to a file you choose and private storage is available, the page keeps a temporary copy there and
-tries to delete it when you start another operation, switch between **Create a clip** and **Read a clip**, or reopen
+tries to delete it when you start another operation, switch between **Read a clip** and **Create a clip**, or reopen
 the page after closing it (cleanup is best effort if the browser blocks removal). With a blank password, anyone with a
 readable copy of a clip can recover its file.
 
