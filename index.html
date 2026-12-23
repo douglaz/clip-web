@@ -121,7 +121,7 @@
         <ul>
             <li>Use a current desktop Chrome or Edge. The automated tests ran in headless Chromium.</li>
             <li>Song formats include MP3, M4A, ADTS AAC (.aac), WAV with supported PCM, A-law or μ-law audio, FLAC, Ogg and Matroska audio (.mka). For video, use MP4, MOV, MKV or WebM. AVI is unsupported. Creating a clip requires H.264 encoding at the chosen size and a decoder for the song's audio. If the audio codec is neither MP3 nor AAC, the browser also needs AAC or Opus encoding. Reading requires a decoder for the video's codec.</li>
-            <li>Songs and videos can be up to 60 minutes long. Videos can be up to 4,096 pixels per side. A read handles up to 216,000 frames per pass. Its time limit grows with the video: at least 30 minutes, up to 6 hours for a 1-hour clip.</li>
+            <li>Songs and videos can be up to 60 minutes long. Creating clips over 10 minutes requires direct file saving or usable browser private storage (reading clips up to 60 minutes works without either). Videos can be up to 4,096 pixels per side. A read handles up to 216,000 frames per pass. Its time limit grows with the video: at least 30 minutes, up to 6 hours for a 1-hour clip.</li>
             <li>In a 10-minute, 1080-line Shapes test, creating the clip took about 4.5 minutes and reading it took about 7 minutes with four helper threads. On one thread, which the page uses on devices with little memory or few processors, they took 22 and 21 minutes. The MP4 was about 760 MB. On one thread, a 1-hour, 1080-line Life clip took 49 minutes to create and 17 minutes to read, and its MP4 was 4.5 GB. Peak memory summed across Chromium processes was up to 2.3 GB during creation and 2.5 GB during reading.</li>
             <li>The page makes and reads one clip at a time, not sets of clips.</li>
         </ul>
@@ -130,7 +130,7 @@
             <li>This is an experiment. Nobody outside the project has checked the encryption, or whether a clip can give away that it carries a file.</li>
             <li>Anyone who knows this page can recognize the style of its videos.</li>
             <li>Keep the original file. After sharing a clip, download the copy and read it back here.</li>
-            <li>The host sees requests for the page and its files. Your song, video, data file and password are processed in this browser and are not uploaded. The page blocks network connections while it works. If the browser cannot save the MP4 straight to a file you choose, the page keeps a temporary copy in the browser's private storage. It deletes that copy when you start another operation or change tabs, or on the next visit if the page was closed.</li>
+            <li>The host sees requests for the page and its files. Your song, video, data file and password are processed in this browser and are not uploaded. The page blocks network connections while it works. If the browser cannot save the MP4 straight to a file you choose and private storage is available, the page keeps a temporary copy there and tries to delete it when you start another operation, switch between <strong>Create a clip</strong> and <strong>Read a clip</strong>, or reopen the page after closing it (cleanup is best effort if the browser blocks removal).</li>
         </ul>
     </section>
 
