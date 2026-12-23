@@ -6,8 +6,10 @@ file from the video with the password. Open it at https://douglaz.github.io/clip
 ## Quick start
 
 To create a clip, choose a song and, optionally, a data file. To protect the file with a password, enter it in both
-password fields. Select **Check capacity**, then **Render MP4** when the file fits. The page downloads `clip.mp4` and
-shows a button that saves it again.
+password fields. Select **Check capacity**, then **Render MP4** when the file fits. Where the browser supports choosing
+a destination file, the page saves the MP4 straight to disk as it renders. Otherwise it uses the browser's private
+storage when available (or memory for clips up to 10 minutes; renders over 10 minutes are refused if neither direct
+saving nor private storage is usable), downloads `clip.mp4`, and shows a button that saves it again.
 **Check capacity** shows the capacity and, when the data fits, its size and its share of the capacity. With **Shrink
 image to fit** not selected, a file that is too large is refused with both sizes. Without a data file, the clip holds
 random data. After **Check capacity** you can still change the title, artist and Shapes style. The render uses them
@@ -79,18 +81,27 @@ Keep the original file. After sharing a clip, download the shared copy and read 
   Matroska audio (.mka). For video, use MP4, MOV, MKV or WebM. AVI is unsupported. Creating a clip requires H.264
   encoding at the chosen size and a decoder for the song's audio. If the audio codec is neither MP3 nor AAC, the
   browser also needs AAC or Opus encoding. Reading requires a decoder for the video's codec.
-- Songs and videos can be up to 10 minutes long. Videos can be up to 4,096 pixels per side. A read handles up to
-  36,000 frames per pass and stops after 30 minutes.
-- In the 10-minute, 1080-line Life and Shapes tests, creating a clip took 8 to 18 minutes and reading it took 4 to 19
-  minutes. Peak memory summed across Chromium processes was about 3 GB during creation and 2 GB during reading. Each
-  MP4 was about 1.5 GB.
+- Songs and videos can be up to 60 minutes long. Creating clips over 10 minutes requires direct file saving or usable
+  browser private storage (reading clips up to 60 minutes works without either). Videos can be up to 4,096 pixels per
+  side. A read handles up to 216,000 frames per pass. Its time limit grows with the video: at least 30 minutes, up to 6
+  hours for a 1-hour clip.
+- On devices with multiple processors and enough memory, the page uses up to four helper worker threads for rendering
+  and reading, falling back to one thread when memory or processors are limited.
+- In a 10-minute, 1080-line Shapes test, creating the clip took about 4.5 minutes and reading it took about 7 minutes
+  with four helper threads (22 and 21 minutes on one thread), producing a 760 MB MP4. On one thread, a 1-hour,
+  1080-line Life clip took 49 minutes to create and 17 minutes to read, producing a 4.5 GB MP4 (21 minutes to create
+  and 8 minutes to read at 720 lines, 2.8 GB MP4). Peak memory summed across Chromium processes stayed up to 2.3 GB
+  during creation and 2.5 GB during reading.
 - The page makes and reads one clip at a time, not sets of clips.
 
 ## Privacy
 
 The host sees requests for the page and its files. Your song, video, data file and password are processed in the
-browser and are not uploaded. The page and its worker block network connections while they work. With a blank
-password, anyone with a readable copy of a clip can recover its file.
+browser and are not uploaded. The page and its workers block network connections while they work. If the browser cannot
+save the MP4 straight to a file you choose and private storage is available, the page keeps a temporary copy there and
+tries to delete it when you start another operation, switch between **Create a clip** and **Read a clip**, or reopen
+the page after closing it (cleanup is best effort if the browser blocks removal). With a blank password, anyone with a
+readable copy of a clip can recover its file.
 
 This is an experiment. Nobody outside the project has reviewed the encryption, or whether a clip can give away that it
 carries a file.
