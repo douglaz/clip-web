@@ -2,7 +2,7 @@ This page contains the following third-party software.
 
 ================================================================================
 Mediabunny 1.66.8 (MPL-2.0), unmodified
-Source Code Form for the Mediabunny code in app.js is available under MPL-2.0 at https://github.com/Vanilagy/mediabunny/releases/tag/v1.66.8 (use the Source code archive).
+Source Code Form for the Mediabunny code in the page's script (app.*.js) is available under MPL-2.0 at https://github.com/Vanilagy/mediabunny/releases/tag/v1.66.8 (use the Source code archive).
 
 Mozilla Public License Version 2.0
 ==================================

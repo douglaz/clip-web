@@ -3,12 +3,12 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src data: blob:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src data: blob:; media-src blob:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
     <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="style.css?v=5eb7aa934c62">
+    <link rel="stylesheet" href="style.c71026364788.css">
     <title>clip: open the file hidden in a video</title>
     <meta name="description" content="Recover the file hidden in a clip someone sent you, or make a music video that carries one. Everything runs in your browser.">
-    <script defer src="app.js?v=c6cbfcc9f650"></script>
+    <script defer src="app.5626dcd4091f.js"></script>
 </head>
 <body>
 <main>
@@ -40,7 +40,7 @@
             <button class="primary" type="submit">Recover file</button>
         </form>
 
-        <form id="create" autocomplete="off" hidden>
+        <form id="create" autocomplete="off" data-examples="examples.dfb08c94e892.js" hidden>
             <label>Song <input name="song" type="file" accept="audio/*,.m4a,.mka" required aria-describedby="song-limit">
                 <small id="song-limit">Up to 60 minutes.</small>
             </label>
@@ -59,6 +59,23 @@
                     </select>
                 </label>
             </div>
+            <fieldset id="formats">
+                <legend>Format</legend>
+                <p id="fit-note" aria-live="polite"></p>
+                <div id="cards"></div>
+                <small id="card-links"><a href="#compare">Compare the formats in a table</a> <button id="pause-examples" type="button" hidden>Pause examples</button></small>
+            </fieldset>
+            <div class="row">
+                <label id="style" hidden><span></span>
+                    <select name="style"></select>
+                </label>
+                <label>Height
+                    <select name="height">
+                        <option value="1080">1080 lines</option>
+                        <option value="720">720 lines</option>
+                    </select>
+                </label>
+            </div>
             <div class="row">
                 <label>Password (can be empty) <input name="password" type="password" autocomplete="off" aria-describedby="blank"></label>
                 <label>Repeat password <input name="repeat" type="password" autocomplete="off"></label>
@@ -68,27 +85,6 @@
                 <label>Title <input name="title" type="text"></label>
                 <label>Artist <input name="artist" type="text"></label>
             </div>
-            <div class="row">
-                <label>Format
-                    <select name="format">
-                        <option value="0">Life</option>
-                        <option value="1">Life Robust</option>
-                        <option value="2">Shapes</option>
-                        <option value="3">Shapes Robust</option>
-                        <option value="4">Rain</option>
-                        <option value="5">Storm</option>
-                    </select>
-                </label>
-                <label>Height
-                    <select name="height">
-                        <option value="1080">1080 lines</option>
-                        <option value="720">720 lines</option>
-                    </select>
-                </label>
-            </div>
-            <label id="style" hidden><span></span>
-                <select name="style"></select>
-            </label>
             <button class="primary" type="submit">Check capacity</button>
         </form>
 
@@ -114,15 +110,21 @@
         <h2>How it works</h2>
         <p>The page draws a music video from your song. Every clip has room for data in its colours, shapes or symbols. With a data file, that room holds the file, encrypted with your password. Without one, it holds random data. The download is an MP4 with H.264 video. Playing it needs a player that supports H.264 and the audio codec of the file.</p>
         <p>The file is spread over the whole video with error correction, so it can survive recompression. Browser tests recovered files from real WhatsApp copies in all six formats, from real Signal copies in the Life and Shapes formats, from real Element X copies in both Shapes formats, and from simulated WhatsApp and YouTube copies of clips made here in all six formats. For Rain and Storm, the only real copies tested so far are one of each from WhatsApp at standard quality. Tests of the same code outside the browser recovered a Life clip and a set of Shapes clips from real YouTube copies at 480, 720 and 1080 lines. Recovery varies with the copy.</p>
+        <h2 id="compare">Compare the formats</h2>
         <p>Approximate capacity per minute of song, measured with the same code outside the browser on seven songs at 1080 lines, at each format's default limit. Life capacity varies with the game. Use <strong>Check capacity</strong> for your own song.</p>
-        <dl>
-            <dt>Life</dt><dd>50 to 97 KB. Tested at about 480 lines or higher, with the whole frame and the game sequence intact.</dd>
-            <dt>Life Robust</dt><dd>37 to 72 KB, with more room for colour errors.</dd>
-            <dt>Shapes</dt><dd>74 to 97 KB. Tested at about 480 lines or higher. Can tolerate some cropping, borders and mirroring. Slower to read.</dd>
-            <dt>Shapes Robust</dt><dd>38 to 46 KB, with more room for picture damage.</dd>
-            <dt>Rain</dt><dd>80 to 99 KB. Bright symbols fall and fade, in five colour themes. Tested at about 480 lines or higher, with the whole frame.</dd>
-            <dt>Storm</dt><dd>122 to 143 KB. The same as Rain but faster, with the most room.</dd>
-        </dl>
+        <table>
+            <thead>
+                <tr><th scope="col">Format</th><th scope="col">Look</th><th scope="col">Average KB per minute</th><th scope="col">Range</th><th scope="col">Room in a 3-minute song</th><th scope="col">Handles</th><th scope="col">Reading</th></tr>
+            </thead>
+            <tbody>
+                <tr><th scope="row">Storm</th><td data-label="Look">Bright symbols that fall fast and fade, in five colour themes</td><td data-label="Average KB per minute">131</td><td data-label="Range">122 to 143</td><td data-label="Room in a 3-minute song">about 390 KB</td><td data-label="Handles">Tested at about 480 lines or higher, with the whole frame.</td><td data-label="Reading">Quick</td></tr>
+                <tr><th scope="row">Rain</th><td data-label="Look">The same symbols and themes as Storm, falling slower</td><td data-label="Average KB per minute">92</td><td data-label="Range">80 to 99</td><td data-label="Room in a 3-minute song">about 280 KB</td><td data-label="Handles">The same as Storm.</td><td data-label="Reading">Quick</td></tr>
+                <tr><th scope="row">Shapes</th><td data-label="Look">Small shapes around a ring that follows the music, in nine styles</td><td data-label="Average KB per minute">86</td><td data-label="Range">74 to 97</td><td data-label="Room in a 3-minute song">about 260 KB</td><td data-label="Handles">Tested at about 480 lines or higher. Can tolerate some cropping, borders and mirroring.</td><td data-label="Reading">Slower</td></tr>
+                <tr><th scope="row">Life</th><td data-label="Look">Coloured squares that are born and die on a dark grid</td><td data-label="Average KB per minute">67</td><td data-label="Range">50 to 97</td><td data-label="Room in a 3-minute song">about 200 KB</td><td data-label="Handles">Tested at about 480 lines or higher, with the whole frame and the game sequence intact.</td><td data-label="Reading">Quick</td></tr>
+                <tr><th scope="row">Life Robust</th><td data-label="Look">The same as Life, with fewer colours</td><td data-label="Average KB per minute">50</td><td data-label="Range">37 to 72</td><td data-label="Room in a 3-minute song">about 150 KB</td><td data-label="Handles">The same as Life, with more room for colour errors.</td><td data-label="Reading">Quick</td></tr>
+                <tr><th scope="row">Shapes Robust</th><td data-label="Look">Fewer, larger shapes that change less often, in the same styles</td><td data-label="Average KB per minute">41</td><td data-label="Range">38 to 46</td><td data-label="Room in a 3-minute song">about 120 KB</td><td data-label="Handles">The same as Shapes, with more room for picture damage.</td><td data-label="Reading">Slower</td></tr>
+            </tbody>
+        </table>
         <h2>Limits</h2>
         <ul>
             <li>Use a current desktop Chrome or Edge. The automated tests ran in headless Chromium.</li>
@@ -136,7 +138,7 @@
             <li>This is an experiment. Nobody outside the project has checked the encryption, or whether a clip can give away that it carries a file.</li>
             <li>Anyone who knows this page can recognize the style of its videos.</li>
             <li>Keep the original file. After sharing a clip, download the copy and read it back here.</li>
-            <li>The host sees requests for the page and its files. Your song, video, data file and password are processed in this browser and are not uploaded. The page blocks network connections while it works. If the browser cannot save the MP4 straight to a file you choose and private storage is available, the page keeps a temporary copy there and tries to delete it when you start another operation, switch between <strong>Read a clip</strong> and <strong>Create a clip</strong>, or reopen the page after closing it (cleanup is best effort if the browser blocks removal).</li>
+            <li>The host sees requests for the page and its files. The examples of all formats and styles come in one file, requested when you first open <strong>Create a clip</strong>. That request can tell the host that you opened it, but not which example you look at. Your song, video, data file and password are processed in this browser and are not uploaded. The page blocks network connections while it works. If the browser cannot save the MP4 straight to a file you choose and private storage is available, the page keeps a temporary copy there and tries to delete it when you start another operation, switch between <strong>Read a clip</strong> and <strong>Create a clip</strong>, or reopen the page after closing it (cleanup is best effort if the browser blocks removal).</li>
         </ul>
     </section>
 

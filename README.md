@@ -20,8 +20,8 @@ The page opens on **Read a clip**. To recover a file from a clip someone sent yo
 - **Preview.** The page also shows a preview, without metadata, with the picture's dimensions, format and size, when
   it can decode the picture within the input limits below.
 
-To create a clip, switch to **Create a clip**, choose a song and, optionally, a data file. To protect the file with a
-password, enter it in both password fields. Select **Check capacity**, then **Render MP4** when the file fits. Where
+To create a clip, switch to **Create a clip**, choose a song and, optionally, a data file. Then pick a format: each card
+says what should fit in your song. To protect the file with a password, enter it in both password fields. Select **Check capacity**, then **Render MP4** when the file fits. Where
 the browser supports choosing a destination file, the page saves the MP4 straight to disk as it renders. Otherwise it
 uses the browser's private storage when available (or memory for clips up to 10 minutes; renders over 10 minutes are
 refused if neither direct saving nor private storage is usable), downloads `clip.mp4`, and shows a button that saves it
@@ -30,11 +30,25 @@ again. **Check capacity** shows the capacity and, when the data fits, its size a
 holds random data. After **Check capacity** you can still change the title, artist and style or colours. The render uses
 them as they are when you select **Render MP4**.
 
-The format sets how the clip looks and how much it holds. The page lists the capacity of each one.
-- **Life** (the default) and **Life Robust** play the Game of Life on a coloured grid.
-- **Shapes** and **Shapes Robust** draw shapes over a background, in nine styles.
-- **Rain** and **Storm** show falling symbols, in five colour themes. Storm is faster and holds the most of all six. The only
-  real copies of these two tested so far are one of each from WhatsApp at standard quality.
+The format sets how the clip looks and how much it holds. **Life** is the default.
+
+| Format | Look | Average KB per minute of song | Range |
+|---|---|---:|---:|
+| Storm | Bright symbols that fall fast and fade, in five colour themes | 131 | 122 to 143 |
+| Rain | The same symbols and themes as Storm, falling slower | 92 | 80 to 99 |
+| Shapes | Small shapes around a ring that follows the music, in nine styles | 86 | 74 to 97 |
+| Life | Coloured squares that are born and die on a dark grid | 67 | 50 to 97 |
+| Life Robust | The same as Life, with fewer colours | 50 | 37 to 72 |
+| Shapes Robust | Fewer, larger shapes that change less often, in the same styles | 41 | 38 to 46 |
+
+The numbers come from seven songs at 1080 lines, at each format's default limit. The page has the full table, with what each format
+handles. The only real copies of Rain and Storm tested so far are one of each from WhatsApp at standard quality.
+
+Each format has a card with a moving example. Changing the style or the colours changes the example of the selected card. Once you choose
+a song, each card also shows about how much room the format has in it. With a data file too, it says **Should fit**, **Might fit** or
+**Probably too big**. For a file that is probably too big, it also gives the length of music that the file would need. With **Shrink image
+to fit** selected, the cards show only the room. These are estimates. **Check capacity** gives the exact answer. **Pause examples** stops
+the moving pictures.
 
 To fit a JPEG, PNG or GIF picture into the clip, select **Shrink image to fit**, then **Check capacity**.
 - **Metadata.** The page removes the picture's metadata, such as the camera details and GPS location.
@@ -104,7 +118,8 @@ Keep the original file. After sharing a clip, download the shared copy and read 
 
 ## Privacy
 
-The host sees requests for the page and its files. Your song, video, data file and password are processed in the
+The host sees requests for the page and its files. The examples of all formats and styles come in one file, requested when
+you first open **Create a clip**. That request can tell the host that you opened it, but not which example you look at. Your song, video, data file and password are processed in the
 browser and are not uploaded. The page and its workers block network connections while they work. If the browser cannot
 save the MP4 straight to a file you choose and private storage is available, the page keeps a temporary copy there and
 tries to delete it when you start another operation, switch between **Read a clip** and **Create a clip**, or reopen
@@ -116,6 +131,7 @@ carries a file.
 
 ## Licence
 
-This repository holds only the built page. The copyright holders distribute the clip application in executable form
+This repository holds only the built page. The names of its script, styles and examples change with their content. The files of the
+last version stay for browsers that still have the old page. The copyright holders distribute the clip application in executable form
 under separate terms, and its source code is not public. Third-party components are distributed under their own
 licences, listed in [THIRD-PARTY.txt](THIRD-PARTY.txt).
