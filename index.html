@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src data: blob:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
     <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=5eb7aa934c62">
     <title>clip: open the file hidden in a video</title>
     <meta name="description" content="Recover the file hidden in a clip someone sent you, or make a music video that carries one. Everything runs in your browser.">
-    <script defer src="app.js"></script>
+    <script defer src="app.js?v=c6cbfcc9f650"></script>
 </head>
 <body>
 <main>
@@ -75,6 +75,8 @@
                         <option value="1">Life Robust</option>
                         <option value="2">Shapes</option>
                         <option value="3">Shapes Robust</option>
+                        <option value="4">Rain</option>
+                        <option value="5">Storm</option>
                     </select>
                 </label>
                 <label>Height
@@ -84,14 +86,8 @@
                     </select>
                 </label>
             </div>
-            <label id="style" hidden>Shapes style
-                <select name="style">
-                    <option value="">Automatic</option><option value="reef">Reef</option>
-                    <option value="ember">Ember</option><option value="forest">Forest</option>
-                    <option value="inferno">Inferno</option><option value="cosmos">Cosmos</option>
-                    <option value="garden">Garden</option><option value="arcade">Arcade</option>
-                    <option value="psychedelic">Psychedelic</option><option value="living">Living</option>
-                </select>
+            <label id="style" hidden><span></span>
+                <select name="style"></select>
             </label>
             <button class="primary" type="submit">Check capacity</button>
         </form>
@@ -116,14 +112,16 @@
 
     <section class="about">
         <h2>How it works</h2>
-        <p>The page draws a music video from your song. Every clip has room for data in its colours and shapes. With a data file, that room holds the file, encrypted with your password. Without one, it holds random data. The download is an MP4 with H.264 video. Playing it needs a player that supports H.264 and the audio codec of the file.</p>
-        <p>The file is spread over the whole video with error correction, so it can survive recompression. Browser tests recovered files from real WhatsApp and Signal copies in all four formats, from real Element X copies in both Shapes formats, and from simulated WhatsApp and YouTube copies of clips made here. Tests of the same code outside the browser recovered a Life clip and a set of Shapes clips from real YouTube copies at 480, 720 and 1080 lines. Recovery varies with the copy.</p>
+        <p>The page draws a music video from your song. Every clip has room for data in its colours, shapes or symbols. With a data file, that room holds the file, encrypted with your password. Without one, it holds random data. The download is an MP4 with H.264 video. Playing it needs a player that supports H.264 and the audio codec of the file.</p>
+        <p>The file is spread over the whole video with error correction, so it can survive recompression. Browser tests recovered files from real WhatsApp copies in all six formats, from real Signal copies in the Life and Shapes formats, from real Element X copies in both Shapes formats, and from simulated WhatsApp and YouTube copies of clips made here in all six formats. For Rain and Storm, the only real copies tested so far are one of each from WhatsApp at standard quality. Tests of the same code outside the browser recovered a Life clip and a set of Shapes clips from real YouTube copies at 480, 720 and 1080 lines. Recovery varies with the copy.</p>
         <p>Approximate capacity per minute of song, measured with the same code outside the browser on seven songs at 1080 lines, at each format's default limit. Life capacity varies with the game. Use <strong>Check capacity</strong> for your own song.</p>
         <dl>
             <dt>Life</dt><dd>50 to 97 KB. Tested at about 480 lines or higher, with the whole frame and the game sequence intact.</dd>
             <dt>Life Robust</dt><dd>37 to 72 KB, with more room for colour errors.</dd>
             <dt>Shapes</dt><dd>74 to 97 KB. Tested at about 480 lines or higher. Can tolerate some cropping, borders and mirroring. Slower to read.</dd>
             <dt>Shapes Robust</dt><dd>38 to 46 KB, with more room for picture damage.</dd>
+            <dt>Rain</dt><dd>80 to 99 KB. Bright symbols fall and fade, in five colour themes. Tested at about 480 lines or higher, with the whole frame.</dd>
+            <dt>Storm</dt><dd>122 to 143 KB. The same as Rain but faster, with the most room.</dd>
         </dl>
         <h2>Limits</h2>
         <ul>

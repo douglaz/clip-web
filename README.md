@@ -27,8 +27,14 @@ uses the browser's private storage when available (or memory for clips up to 10 
 refused if neither direct saving nor private storage is usable), downloads `clip.mp4`, and shows a button that saves it
 again. **Check capacity** shows the capacity and, when the data fits, its size and its share of the capacity. With
 **Shrink image to fit** not selected, a file that is too large is refused with both sizes. Without a data file, the clip
-holds random data. After **Check capacity** you can still change the title, artist and Shapes style. The render uses
+holds random data. After **Check capacity** you can still change the title, artist and style or colours. The render uses
 them as they are when you select **Render MP4**.
+
+The format sets how the clip looks and how much it holds. The page lists the capacity of each one.
+- **Life** (the default) and **Life Robust** play the Game of Life on a coloured grid.
+- **Shapes** and **Shapes Robust** draw shapes over a background, in nine styles.
+- **Rain** and **Storm** show falling symbols, in five colour themes. Storm is faster and holds the most of all six. The only
+  real copies of these two tested so far are one of each from WhatsApp at standard quality.
 
 To fit a JPEG, PNG or GIF picture into the clip, select **Shrink image to fit**, then **Check capacity**.
 - **Metadata.** The page removes the picture's metadata, such as the camera details and GPS location.
